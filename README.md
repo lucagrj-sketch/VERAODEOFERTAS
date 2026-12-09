@@ -1,6 +1,6 @@
 # ☀️ Verão de Ofertas
 
-Tudo para montar e tocar um grupo de ofertas no WhatsApp com links de afiliado (Shopee, Mercado Livre, Amazon, Magalu e outras).
+Tudo para montar e tocar um grupo de ofertas no WhatsApp com links de afiliado (Magalu, Amazon, Mercado Livre, AliExpress e outras).
 
 ## O que tem aqui
 

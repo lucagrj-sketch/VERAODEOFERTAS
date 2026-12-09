@@ -1,6 +1,6 @@
 # ☀️ Plano do grupo Verão de Ofertas
 
-Grupo de ofertas no WhatsApp que ganha comissão com links de afiliado da Shopee, Mercado Livre, Amazon, Magalu e outras lojas.
+Grupo de ofertas no WhatsApp que ganha comissão com links de afiliado da Magalu, Amazon, Mercado Livre, AliExpress e outras lojas.
 
 ---
 
@@ -36,7 +36,6 @@ Cadastre-se em todos; cada um tem regras próprias que **você precisa ler e seg
 
 | Programa | Onde se cadastrar | Observações |
 |---|---|---|
-| Shopee Afiliados | Painel de afiliados da Shopee | Gera link curto pelo painel ou pelo app. Bom para achadinhos baratos e cupons. |
 | Mercado Livre | Programa de Afiliados do Mercado Livre | Gera link pela barra de afiliado ao navegar logado no site. |
 | Amazon Associados | associados.amazon.com.br | A conta precisa fazer vendas nos primeiros meses para ser aprovada de vez. Leia as regras sobre exibição de preço. |
 | Magalu | Parceiro Magalu | Monta uma "loja" com seus links. |
@@ -82,7 +81,7 @@ O verão começa em **21 de dezembro** e vai até **20 de março**. Datas para p
 
 | Data | Oportunidade |
 |---|---|
-| **12/12** | Campanha 12.12 (forte na Shopee e outras lojas). **Vale lançar o grupo antes disso.** |
+| **12/12** | Campanha 12.12 (várias lojas fazem promoções). **Vale lançar o grupo antes disso.** |
 | Até ~20/12 | Presentes de Natal (último prazo de entrega) |
 | 26/12 a 31/12 | Ano Novo: roupa branca, praia, viagem, festa |
 | Janeiro | Férias: viagem, praia, piscina, ventilador e climatizador no auge do calor |
@@ -128,7 +127,7 @@ Anote numa planilha simples: data, membros, cliques, vendas, comissão por loja.
 ## 10. Checklist de lançamento
 
 - [ ] Chip exclusivo ativo com WhatsApp (de preferência WhatsApp Business)
-- [ ] Cadastro nos programas de afiliados (Shopee, Mercado Livre, Amazon, Magalu, AliExpress)
+- [ ] Cadastro nos programas de afiliados (Magalu, Amazon, Mercado Livre, AliExpress)
 - [ ] Logo/foto do grupo
 - [ ] Comunidade/grupo criado, com "somente admins enviam mensagens"
 - [ ] Descrição e mensagem fixada de regras (ver `mensagens-prontas.md`)

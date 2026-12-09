@@ -11,12 +11,12 @@ test('lê preços nos formatos brasileiros', () => {
 });
 
 test('monta a mensagem com desconto, cupom e frete', () => {
-  const t = formatarOferta({ titulo: 'Ventilador', loja: 'shopee', precoAntigo: '200', precoNovo: '100', cupom: 'verao10', frete: true, link: 'https://x.com/a_b' });
+  const t = formatarOferta({ titulo: 'Ventilador', loja: 'magalu', precoAntigo: '200', precoNovo: '100', cupom: 'verao10', frete: true, link: 'https://x.com/a_b' });
   assert.match(t, /~De R\$ 200,00~/);
   assert.match(t, /\*Por R\$ 100,00\* \(50% OFF\)/);
   assert.match(t, /Cupom: \*VERAO10\*/);
   assert.match(t, /Frete grátis/);
-  assert.match(t, /🧡 Shopee/);
+  assert.match(t, /💙 Magalu/);
   assert.match(t, /👉 https:\/\/x\.com\/a_b/);
 });
 

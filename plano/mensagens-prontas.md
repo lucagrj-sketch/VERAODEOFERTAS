@@ -10,7 +10,7 @@ Copie, ajuste e use. A formatação (`*negrito*`, `_itálico_`) já está no pad
 ☀️ Verão de Ofertas
 
 As melhores promoções do verão, conferidas e sem spam.
-🛒 Shopee • Mercado Livre • Amazon • Magalu
+🛒 Magalu • Amazon • Mercado Livre • AliExpress
 
 ⏰ Ofertas às 9h, 12h30, 18h30 e 21h
 🔇 Só os admins postam
@@ -29,7 +29,7 @@ Aqui você recebe as melhores promoções do verão, sem bagunça:
 
 ✅ Poucas ofertas por dia, em horários fixos
 ✅ Desconto conferido no histórico de preço
-✅ Compra direto na loja oficial (Shopee, Mercado Livre, Amazon, Magalu)
+✅ Compra direto na loja oficial (Magalu, Amazon, Mercado Livre, AliExpress)
 
 📌 *Regras*
 • Só os admins enviam mensagens
@@ -45,7 +45,7 @@ Aqui você recebe as melhores promoções do verão, sem bagunça:
 ```
 Oi! Criei um grupo de ofertas no WhatsApp, o *Verão de Ofertas* ☀️
 
-Posto poucas promoções por dia, só coisa boa de verdade (confiro o histórico de preço antes), da Shopee, Mercado Livre, Amazon e Magalu.
+Posto poucas promoções por dia, só coisa boa de verdade (confiro o histórico de preço antes), da Magalu, Amazon, Mercado Livre e AliExpress.
 
 Só eu posto, então não vira bagunça. Se quiser entrar:
 👉 LINK
@@ -98,6 +98,6 @@ _Preços podem ter mudado. Confira no link._
 
 ```
 ☀️ Achadinhos e promoções do verão
-🛒 Shopee • Mercado Livre • Amazon
+🛒 Magalu • Amazon • Mercado Livre
 👇 Entre no grupo grátis do WhatsApp
 ```

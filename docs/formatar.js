@@ -6,7 +6,6 @@
 'use strict';
 
 const LOJAS = {
-  shopee: { nome: 'Shopee', emoji: '🧡' },
   mercadolivre: { nome: 'Mercado Livre', emoji: '💛' },
   amazon: { nome: 'Amazon', emoji: '📦' },
   magalu: { nome: 'Magalu', emoji: '💙' },
@@ -40,7 +39,7 @@ function calcularDesconto(antigo, novo) {
 
 /**
  * oferta = {
- *   titulo, loja ('shopee' | 'mercadolivre' | 'amazon' | 'magalu' | 'aliexpress' | 'outra'),
+ *   titulo, loja ('magalu' | 'amazon' | 'mercadolivre' | 'aliexpress' | 'outra'),
  *   nomeLoja (quando loja = 'outra'), precoAntigo, precoNovo, cupom, frete, observacao,
  *   link, parcelamento
  * }
