@@ -1,0 +1,23 @@
+{
+  "name": "verao-de-ofertas-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot que posta as ofertas da fila no grupo de WhatsApp em horários fixos.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "agora": "node src/index.js --agora",
+    "grupos": "node src/grupos.js",
+    "adicionar": "node src/adicionar.js",
+    "importar": "node src/importar.js",
+    "fila": "node src/ver-fila.js",
+    "teste": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "baileys": "7.2.0",
+    "node-cron": "^4.6.0",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

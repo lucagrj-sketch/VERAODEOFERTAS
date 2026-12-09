@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gerador de posts · Verão de Ofertas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+  <script src="formatar.js"></script>
+  <style>
+    :root {
+      --fundo: #F6F3EE; --cartao: #fff; --tinta: #13294B; --suave: #5B6B85; --borda: #E3DDD3;
+      --laranja: #FF7A1A; --laranja-escuro: #E0600A; --zap: #1FAF54; --erro: #C0392B; --raio: 14px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--fundo); color: var(--tinta); line-height: 1.5; }
+    header { padding: 22px 0 8px; }
+    .container { width: min(1180px, 100% - 32px); margin-inline: auto; }
+    h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.02em; }
+    header p { margin: 4px 0 0; color: var(--suave); }
+    .grade { display: grid; grid-template-columns: 1fr 400px; gap: 24px; padding: 20px 0 40px; align-items: start; }
+    .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 22px; }
+    .cartao + .cartao { margin-top: 20px; }
+    h2 { font-size: 1.05rem; margin: 0 0 14px; }
+    .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .inteiro { grid-column: 1 / -1; }
+    label { display: block; font-weight: 650; font-size: .9rem; margin-bottom: 5px; }
+    label small { font-weight: 400; color: var(--suave); }
+    input[type=text], input[type=url], select, textarea {
+      width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 10px; background: #FFFDFA; color: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--laranja); outline-offset: 0; border-color: transparent; }
+    .check { display: flex; align-items: center; gap: 8px; font-weight: 600; padding-top: 26px; }
+    .check input { width: 18px; height: 18px; accent-color: var(--laranja); }
+    .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button, .btn {
+      font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer;
+      background: #EDE7DD; color: var(--tinta); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    button:hover, .btn:hover { filter: brightness(.96); }
+    button:focus-visible, .btn:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+    .primario { background: var(--laranja); color: #fff; }
+    .primario:hover { background: var(--laranja-escuro); filter: none; }
+    .zap { background: var(--zap); color: #fff; }
+    .erros { color: var(--erro); font-size: .9rem; margin: 12px 0 0; padding-left: 18px; }
+    .erros:empty { display: none; }
+
+    .previa { position: sticky; top: 16px; }
+    .chat { background: #ECE5DD; border-radius: var(--raio); padding: 16px 14px; min-height: 260px; }
+    .balao { background: #fff; border-radius: 4px 12px 12px 12px; padding: 8px 10px 6px; font-size: .92rem; line-height: 1.42; white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+    .balao img { display: block; width: 100%; max-height: 260px; object-fit: contain; background: #f2f2f2; border-radius: 8px; margin-bottom: 6px; }
+    .balao .url { color: #027EB5; }
+    .contagem { font-size: .82rem; color: var(--suave); margin-top: 8px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+    th { color: var(--suave); font-weight: 650; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    td button { padding: 5px 10px; font-size: .82rem; }
+    .vazio { color: var(--suave); font-size: .92rem; margin: 0; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 650; transition: transform .2s ease; z-index: 5; }
+    .toast.ver { transform: translateX(-50%); }
+    .dica { font-size: .88rem; color: var(--suave); margin: 10px 0 0; }
+    code { background: #F0EBE3; padding: 1px 5px; border-radius: 5px; font-size: .88em; }
+
+    @media (max-width: 900px) {
+      .grade { grid-template-columns: 1fr; }
+      .previa { position: static; }
+      .campos { grid-template-columns: 1fr; }
+      .check { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>✍️ Gerador de posts</h1>
+    <p>Preencha a oferta, confira a prévia e copie para o grupo ou mande para a fila do bot.</p>
+  </div>
+</header>
+
+<div class="container grade">
+  <div>
+    <form class="cartao" id="form" autocomplete="off">
+      <h2>Oferta</h2>
+      <div class="campos">
+        <div class="inteiro">
+          <label for="titulo">Produto</label>
+          <input type="text" id="titulo" name="titulo" placeholder="Ex.: Ventilador de Mesa 40cm Turbo" maxlength="120">
+        </div>
+        <div>
+          <label for="loja">Loja</label>
+          <select id="loja" name="loja">
+            <option value="shopee">Shopee</option>
+            <option value="mercadolivre">Mercado Livre</option>
+            <option value="amazon">Amazon</option>
+            <option value="magalu">Magalu</option>
+            <option value="aliexpress">AliExpress</option>
+            <option value="outra">Outra…</option>
+          </select>
+        </div>
+        <div id="campoNomeLoja" hidden>
+          <label for="nomeLoja">Nome da loja</label>
+          <input type="text" id="nomeLoja" name="nomeLoja" placeholder="Ex.: Natura">
+        </div>
+        <div>
+          <label for="precoAntigo">Preço “de” <small>(opcional)</small></label>
+          <input type="text" id="precoAntigo" name="precoAntigo" inputmode="decimal" placeholder="249,90">
+        </div>
+        <div>
+          <label for="precoNovo">Preço “por”</label>
+          <input type="text" id="precoNovo" name="precoNovo" inputmode="decimal" placeholder="139,90">
+        </div>
+        <div>
+          <label for="cupom">Cupom <small>(opcional)</small></label>
+          <input type="text" id="cupom" name="cupom" placeholder="VERAO10">
+        </div>
+        <div>
+          <label for="parcelamento">Parcelamento <small>(opcional)</small></label>
+          <input type="text" id="parcelamento" name="parcelamento" placeholder="ou 10x de R$ 13,99 sem juros">
+        </div>
+        <label class="check"><input type="checkbox" id="frete" name="frete"> Frete grátis</label>
+        <div class="inteiro">
+          <label for="observacao">Observação <small>(opcional)</small></label>
+          <input type="text" id="observacao" name="observacao" placeholder="Ex.: Menor preço dos últimos 90 dias" maxlength="140">
+        </div>
+        <div class="inteiro">
+          <label for="link">Link de afiliado</label>
+          <input type="url" id="link" name="link" placeholder="https://s.shopee.com.br/…">
+        </div>
+        <div class="inteiro">
+          <label for="imagem">Link da imagem do produto <small>(opcional, usado pelo bot)</small></label>
+          <input type="url" id="imagem" name="imagem" placeholder="https://…/foto.jpg">
+        </div>
+      </div>
+      <ul class="erros" id="erros"></ul>
+      <div class="botoes">
+        <button type="button" class="primario" id="copiar">📋 Copiar mensagem</button>
+        <a class="btn zap" id="abrirZap" href="#" target="_blank" rel="noopener">💬 Abrir no WhatsApp</a>
+        <button type="button" id="paraFila">🤖 Adicionar à fila do bot</button>
+        <button type="reset" id="limpar">Limpar</button>
+      </div>
+    </form>
+
+    <div class="cartao">
+      <h2>Fila do bot <span id="qtdFila" style="color:var(--suave);font-weight:500"></span></h2>
+      <div id="fila"></div>
+      <div class="botoes">
+        <button type="button" class="primario" id="baixar">⬇️ Baixar ofertas.json</button>
+        <button type="button" id="esvaziar">Esvaziar fila</button>
+      </div>
+      <p class="dica">A fila fica salva só neste navegador. Baixe o arquivo e importe no bot com <code>npm run importar -- ofertas.json</code>.</p>
+    </div>
+  </div>
+
+  <aside class="previa">
+    <div class="cartao">
+      <h2>Prévia</h2>
+      <div class="chat"><div class="balao" id="balao"></div></div>
+      <div class="contagem" id="contagem"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var F = window.Formatar;
+  var form = document.getElementById('form');
+  var CHAVE_FILA = 'verao-ofertas:fila';
+
+  function lerForm() {
+    var d = new FormData(form);
+    return {
+      titulo: (d.get('titulo') || '').trim(),
+      loja: d.get('loja'),
+      nomeLoja: (d.get('nomeLoja') || '').trim(),
+      precoAntigo: (d.get('precoAntigo') || '').trim(),
+      precoNovo: (d.get('precoNovo') || '').trim(),
+      cupom: (d.get('cupom') || '').trim(),
+      parcelamento: (d.get('parcelamento') || '').trim(),
+      frete: d.get('frete') === 'on',
+      observacao: (d.get('observacao') || '').trim(),
+      link: (d.get('link') || '').trim(),
+      imagem: (d.get('imagem') || '').trim(),
+    };
+  }
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  // Mostra a formatação do WhatsApp (*negrito*, _itálico_, ~riscado~) sem mexer dentro de links
+  function renderZap(texto) {
+    return texto.split(/(https?:\/\/\S+)/g).map(function (parte, i) {
+      if (i % 2 === 1) return '<span class="url">' + esc(parte) + '</span>';
+      return esc(parte)
+        .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+        .replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s).,!?])/gm, '$1<i>$2</i>')
+        .replace(/~([^~\n]+)~/g, '<s>$1</s>');
+    }).join('');
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('ver');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('ver'); }, 2200);
+  }
+
+  function mostrarErros(lista) {
+    document.getElementById('erros').innerHTML = lista.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('');
+  }
+
+  function atualizar() {
+    var o = lerForm();
+    document.getElementById('campoNomeLoja').hidden = o.loja !== 'outra';
+    var texto = F.formatarOferta(o);
+    var img = /^https?:\/\//i.test(o.imagem) ? '<img alt="" src="' + esc(o.imagem) + '" onerror="this.remove()">' : '';
+    document.getElementById('balao').innerHTML = img + renderZap(texto);
+    document.getElementById('contagem').textContent = texto.length + ' caracteres';
+    document.getElementById('abrirZap').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+    mostrarErros([]);
+    return { oferta: o, texto: texto };
+  }
+
+  function copiarAntigo(texto) {
+    var ta = document.createElement('textarea');
+    ta.value = texto; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error('sem permissão'));
+  }
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto).catch(function () { return copiarAntigo(texto); });
+    }
+    return copiarAntigo(texto);
+  }
+
+  // ---------- Fila ----------
+  function lerFila() { try { return JSON.parse(localStorage.getItem(CHAVE_FILA)) || []; } catch (e) { return []; } }
+  function salvarFila(f) { localStorage.setItem(CHAVE_FILA, JSON.stringify(f)); desenharFila(); }
+  function desenharFila() {
+    var fila = lerFila();
+    document.getElementById('qtdFila').textContent = fila.length ? '(' + fila.length + ')' : '';
+    var el = document.getElementById('fila');
+    if (!fila.length) { el.innerHTML = '<p class="vazio">Nenhuma oferta na fila ainda.</p>'; return; }
+    el.innerHTML = '<table><thead><tr><th>Produto</th><th>Preço</th><th></th></tr></thead><tbody>' +
+      fila.map(function (o, i) {
+        var p = F.lerPreco(o.precoNovo);
+        return '<tr><td>' + esc(o.titulo) + '<br><small style="color:var(--suave)">' + esc((F.LOJAS[o.loja] || {}).nome || o.nomeLoja || '') + '</small></td>' +
+          '<td>' + (p ? esc(F.formatarReais(p)) : '') + '</td>' +
+          '<td style="white-space:nowrap"><button type="button" data-editar="' + i + '">Editar</button> <button type="button" data-remover="' + i + '">Remover</button></td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function preencher(o) {
+    form.reset();
+    Object.keys(o).forEach(function (k) {
+      var campo = form.elements[k];
+      if (!campo) return;
+      if (campo.type === 'checkbox') campo.checked = !!o[k]; else campo.value = o[k] == null ? '' : o[k];
+    });
+    atualizar();
+  }
+
+  // ---------- Eventos ----------
+  form.addEventListener('input', atualizar);
+  form.addEventListener('change', atualizar);
+  form.addEventListener('reset', function () { setTimeout(atualizar, 0); });
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    var r = atualizar();
+    var erros = F.validarOferta(r.oferta);
+    if (erros.length) mostrarErros(erros);
+    copiar(r.texto).then(
+      function () { toast(erros.length ? 'Copiado (mas confira os avisos)' : 'Mensagem copiada!'); },
+      function () { toast('Não deu para copiar. Use "Abrir no WhatsApp".'); }
+    );
+  });
+
+  document.getElementById('abrirZap').addEventListener('click', function (ev) {
+    var erros = F.validarOferta(lerForm());
+    if (erros.length) { ev.preventDefault(); mostrarErros(erros); }
+  });
+
+  document.getElementById('paraFila').addEventListener('click', function () {
+    var o = lerForm();
+    var erros = F.validarOferta(o);
+    if (erros.length) { mostrarErros(erros); return; }
+    var fila = lerFila(); fila.push(o); salvarFila(fila);
+    form.reset(); toast('Adicionada à fila (' + fila.length + ')');
+  });
+
+  document.getElementById('fila').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var fila = lerFila();
+    if (b.dataset.remover != null) { fila.splice(+b.dataset.remover, 1); salvarFila(fila); }
+    if (b.dataset.editar != null) {
+      var i = +b.dataset.editar; var o = fila.splice(i, 1)[0]; salvarFila(fila); preencher(o);
+      document.getElementById('titulo').focus(); toast('Edite e adicione de novo à fila');
+    }
+  });
+
+  document.getElementById('baixar').addEventListener('click', function () {
+    var fila = lerFila();
+    if (!fila.length) { toast('A fila está vazia'); return; }
+    var blob = new Blob([JSON.stringify(fila, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'ofertas.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  document.getElementById('esvaziar').addEventListener('click', function () {
+    if (lerFila().length && confirm('Apagar todas as ofertas da fila deste navegador?')) { salvarFila([]); toast('Fila esvaziada'); }
+  });
+
+  atualizar(); desenharFila();
+})();
+</script>
+</body>
+</html>

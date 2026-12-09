@@ -1,0 +1,8 @@
+node_modules/
+# Sessão do WhatsApp: NUNCA envie para o GitHub (dá acesso à sua conta)
+bot/auth/
+# Configuração e fila locais do bot
+bot/config.json
+bot/dados/
+*.log
+.DS_Store

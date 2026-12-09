@@ -1,0 +1,9 @@
+{
+  "grupos": ["COLE-O-ID-DO-GRUPO@g.us"],
+  "fusoHorario": "America/Sao_Paulo",
+  "horarios": ["09:00", "12:30", "18:30", "21:00"],
+  "ofertasPorHorario": 2,
+  "intervaloEntreOfertasSegundos": [45, 120],
+  "enviarImagem": true,
+  "avisoNoFinal": true
+}
