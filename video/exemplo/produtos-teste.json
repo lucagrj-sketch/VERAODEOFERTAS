@@ -1,0 +1,66 @@
+{
+  "_aviso": "PRODUTOS DE TESTE. Fotos do Amazon Berkeley Objects (CC BY 4.0). Nomes, preços, notas e históricos são inventados só para demonstrar o gerador.",
+  "marca": "RADAR DO ACHADO",
+  "produtos": [
+    {
+      "id": "tapete",
+      "nome": "Tapete Boho Geométrico 1,20 x 1,80 m",
+      "imagens": ["imagens/tapete_1.jpg", "imagens/tapete_2.jpg", "imagens/tapete_3.jpg", "imagens/tapete_4.jpg"],
+      "preco_normal": 289.90,
+      "preco_atual": 169.90,
+      "nota": 4.8,
+      "vendidos": "2,3 mil",
+      "beneficios": ["Esquenta a sala na hora", "Pelo baixo: fácil de limpar"]
+    },
+    {
+      "id": "luminaria",
+      "nome": "Luminária de Mesa com Base de Mármore",
+      "imagens": ["imagens/luminaria_1.jpg", "imagens/luminaria_2.jpg", "imagens/luminaria_3.jpg"],
+      "preco_normal": 159.90,
+      "preco_atual": 99.90,
+      "nota": 4.9,
+      "vendidos": "1,1 mil",
+      "beneficios": ["Braço articulado", "Cara de loja de decoração"]
+    },
+    {
+      "id": "almofada",
+      "nome": "Almofada de Veludo Azul 30 x 60 cm",
+      "imagens": ["imagens/almofada_1.jpg", "imagens/almofada_2.jpg", "imagens/almofada_3.jpg"],
+      "preco_normal": 79.90,
+      "preco_atual": 49.90,
+      "nota": 4.8,
+      "vendidos": "4,7 mil",
+      "beneficios": ["Veludo macio", "Muda o sofá sem trocar nada"]
+    },
+    {
+      "id": "vaso",
+      "nome": "Vaso de Cerâmica Verde Esmaltado",
+      "imagens": ["imagens/vaso_1.jpg", "imagens/vaso_2.jpg", "imagens/vaso_3.jpg"],
+      "preco_normal": 89.90,
+      "preco_atual": 54.90,
+      "nota": 4.7,
+      "vendidos": "860",
+      "beneficios": ["Esmalte feito à mão", "Cabe planta média"]
+    },
+    {
+      "id": "arandela",
+      "nome": "Arandela Dourada com Vidro Fosco",
+      "imagens": ["imagens/arandela_1.jpg", "imagens/arandela_2.jpg", "imagens/arandela_3.jpg"],
+      "preco_normal": 139.90,
+      "preco_atual": 89.90,
+      "nota": 4.8,
+      "vendidos": "530",
+      "beneficios": ["Liga na tomada, sem obra", "Luz quente de hotel"]
+    },
+    {
+      "id": "quadro",
+      "nome": "Quadro Geométrico Azul e Dourado",
+      "imagens": ["imagens/quadro_1.jpg", "imagens/quadro_2.jpg", "imagens/quadro_3.jpg"],
+      "preco_normal": 119.90,
+      "preco_atual": 69.90,
+      "nota": 4.8,
+      "vendidos": "1,9 mil",
+      "beneficios": ["Moldura de madeira", "Pronto pra pendurar"]
+    }
+  ]
+}
