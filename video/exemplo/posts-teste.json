@@ -1,0 +1,9 @@
+{
+  "_aviso": "TESTE. O vídeo é um giro 360° do Amazon Berkeley Objects (CC BY 4.0), no lugar do vídeo do anúncio da Shopee.",
+  "perfil": {"nome": "Radar do Achado", "arroba": "@radardoachado", "avatar": null},
+  "produtos": [
+    {"id": "sofa", "video": "videos/anuncio-sofa.mp4", "gancho": "NÃO mostre esse sofá pra quem ama sala aconchegante! 😱🛋️", "duracao_max": 12},
+    {"id": "sofa-molde", "video": "videos/anuncio-sofa.mp4", "persona": "amante de sala bonita", "paixao": "sala aconchegante", "duracao_max": 10},
+    {"id": "parado", "video": "/tmp/claude-0/s/649536639990/scratchpad/parado.mp4", "gancho": "Teste de vídeo parado 👀"}
+  ]
+}
